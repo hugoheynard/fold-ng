@@ -6,7 +6,12 @@ All notable changes to **fold-ng** are documented here. The format follows
 
 ## [Unreleased]
 
-_Nothing yet._
+### Fixed
+
+- **`fold-popover` — un repli sans l'API Popover (Safari < 17).** Le panneau
+  restait dans le flux, transparent mais large, et ne s'ouvrait jamais. Il est
+  désormais masqué, et posé en couche fixe à l'ouverture. Rien ne change là où
+  l'API existe.
 
 ## [0.39.0] - 2026-11-28
 
