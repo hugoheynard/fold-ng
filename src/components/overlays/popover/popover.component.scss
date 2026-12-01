@@ -85,6 +85,21 @@
   }
 }
 
+/* No Popover API (Safari < 17): no top layer, no UA rule hiding a closed
+   `[popover]`. The component tags the panel and toggles it; a high z-index
+   stands in for the top layer. */
+.fpop-panel.fpop-no-top-layer {
+  display: none;
+  position: fixed;
+  z-index: 2147483000;
+}
+
+.fpop-panel.fpop-no-top-layer.fpop-fallback-open {
+  display: block;
+  opacity: 1;
+  transform: none;
+}
+
 @media (forced-colors: active) {
   .fpop-panel {
     outline: 1px solid CanvasText;

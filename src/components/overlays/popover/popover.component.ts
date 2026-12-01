@@ -154,6 +154,18 @@ export class FoldPopoverComponent {
         return;
       }
       const supported = typeof el.showPopover === "function";
+      if (!supported) {
+        // Engines without the Popover API (Safari < 17) ignore `popover`: the
+        // panel would sit in the flow — invisible (opacity 0) yet wide, pushing
+        // its neighbours, and never openable. The fallback hides it and shows
+        // it as a fixed layer on open; `reposition()` then measures it.
+        this.renderer.addClass(el, "fpop-no-top-layer");
+        if (this.open()) {
+          this.renderer.addClass(el, "fpop-fallback-open");
+        } else {
+          this.renderer.removeClass(el, "fpop-fallback-open");
+        }
+      }
       if (this.open()) {
         if (supported && !el.matches(":popover-open")) {
           el.showPopover();

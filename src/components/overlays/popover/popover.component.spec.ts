@@ -69,4 +69,29 @@ describe("FoldPopoverComponent", () => {
     expect(r.panel().textContent).toContain("Panel body");
     expect(r.panel().id).toBeTruthy();
   });
+  /**
+   * Regression: on Safari < 17 (no Popover API) the closed panel stayed in the
+   * flow, invisible but wide, and never opened — a signed-in shopper saw no
+   * account menu at all.
+   */
+  it("falls back to a toggled fixed layer without the Popover API", () => {
+    const proto = HTMLElement.prototype as { showPopover?: unknown };
+    const saved = proto.showPopover;
+    delete proto.showPopover;
+    try {
+      const r = render();
+      expect(r.panel().classList).toContain("fpop-no-top-layer");
+      expect(r.panel().classList).not.toContain("fpop-fallback-open");
+
+      r.trigger().click();
+      r.fixture.detectChanges();
+      expect(r.panel().classList).toContain("fpop-fallback-open");
+
+      r.trigger().click();
+      r.fixture.detectChanges();
+      expect(r.panel().classList).not.toContain("fpop-fallback-open");
+    } finally {
+      if (saved !== undefined) proto.showPopover = saved;
+    }
+  });
 });
