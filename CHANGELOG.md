@@ -6,6 +6,10 @@ All notable changes to **fold-ng** are documented here. The format follows
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [0.39.1] - 2026-12-01
+
 ### Fixed
 
 - **`fold-popover` — un repli sans l'API Popover (Safari < 17).** Le panneau
@@ -2968,7 +2972,8 @@ design-token stylesheet.
   `currentColor`; `prefers-reduced-motion` + `forced-colors` are respected;
   strings localise via inputs / providers (`provideFoldPanelLabels`).
 
-[unreleased]: https://github.com/hugoheynard/fold-ng/compare/v0.39.0...HEAD
+[unreleased]: https://github.com/hugoheynard/fold-ng/compare/v0.39.1...HEAD
+[0.39.1]: https://github.com/hugoheynard/fold-ng/releases/tag/v0.39.1
 [0.39.0]: https://github.com/hugoheynard/fold-ng/releases/tag/v0.39.0
 [0.38.4]: https://github.com/hugoheynard/fold-ng/releases/tag/v0.38.4
 [0.38.3]: https://github.com/hugoheynard/fold-ng/releases/tag/v0.38.3
