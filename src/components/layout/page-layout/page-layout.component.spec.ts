@@ -5,6 +5,7 @@ import {
   FoldPageLayoutComponent,
   FoldPageTitleDirective,
 } from "./page-layout.component";
+import { provideFoldPageLayoutDefaults } from "./page-layout-defaults";
 
 @Component({
   standalone: true,
@@ -259,5 +260,51 @@ describe("FoldPageLayoutComponent", () => {
     expect(root.querySelector(".page-title .custom")?.textContent?.trim()).toBe(
       "Acme Records",
     );
+  });
+
+  describe("titleDisplay", () => {
+    @Component({
+      standalone: true,
+      imports: [FoldPageLayoutComponent],
+      template: `<fold-page-layout title="Comptes" [titleDisplay]="display()">
+        <button pageActions class="act">Créer</button>
+      </fold-page-layout>`,
+    })
+    class DisplayHost {
+      readonly display = signal<"visible" | "hidden" | undefined>(undefined);
+    }
+
+    function layoutOf(display: "visible" | "hidden" | undefined): HTMLElement {
+      const fixture = TestBed.createComponent(DisplayHost);
+      fixture.componentInstance.display.set(display);
+      fixture.detectChanges();
+      const host = (fixture.nativeElement as HTMLElement).querySelector(
+        "fold-page-layout",
+      );
+      if (!(host instanceof HTMLElement)) {
+        throw new Error("layout absent");
+      }
+      return host;
+    }
+
+    it("is visible by default", () => {
+      expect(layoutOf(undefined).dataset["titleDisplay"]).toBe("visible");
+    });
+
+    it("hidden keeps the <h1> in the page, and the actions with it", () => {
+      const host = layoutOf("hidden");
+      expect(host.dataset["titleDisplay"]).toBe("hidden");
+      // Visually hidden, never removed: a screen reader still finds it.
+      expect(host.querySelector("h1")?.textContent).toContain("Comptes");
+      expect(host.querySelector(".page-actions .act")).not.toBeNull();
+    });
+
+    it("follows the app-wide default, and a page's own input wins", () => {
+      TestBed.configureTestingModule({
+        providers: [provideFoldPageLayoutDefaults({ titleDisplay: "hidden" })],
+      });
+      expect(layoutOf(undefined).dataset["titleDisplay"]).toBe("hidden");
+      expect(layoutOf("visible").dataset["titleDisplay"]).toBe("visible");
+    });
   });
 });

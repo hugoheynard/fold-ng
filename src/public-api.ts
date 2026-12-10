@@ -353,6 +353,12 @@ export {
   FoldPageTitleDirective,
 } from "./components/layout/page-layout/page-layout.component";
 export {
+  FOLD_PAGE_LAYOUT_DEFAULTS,
+  provideFoldPageLayoutDefaults,
+  type FoldPageLayoutDefaults,
+  type FoldPageTitleDisplay,
+} from "./components/layout/page-layout/page-layout-defaults";
+export {
   FoldPageSectionComponent,
   type FoldSectionTitleVariant,
 } from "./components/layout/page-section/page-section.component";

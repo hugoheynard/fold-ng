@@ -6,7 +6,14 @@ All notable changes to **fold-ng** are documented here. The format follows
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- **`fold-page-layout` — `titleDisplay="hidden"`.** Le `<h1>` reste dans la
+  page pour les lecteurs d'écran, mais ne prend plus de place à l'écran ; le
+  fil d'Ariane et les actions restent visibles. Un en-tête qui n'a plus rien de
+  visible sort du flux, sans laisser d'écart. Par défaut pour toute l'app avec
+  `provideFoldPageLayoutDefaults({ titleDisplay: "hidden" })` ; une page de
+  détail remet `titleDisplay="visible"`.
 
 ## [0.39.1] - 2026-12-01
 

@@ -670,6 +670,7 @@
 - scroll: InputSignal<"flow" | "own">
 - separator: InputSignalWithTransform<boolean, unknown>
 - title: InputSignal<string | undefined>
+- titleDisplay: InputSignal<FoldPageTitleDisplay | undefined>
 
 #### FoldPageSectionComponent
 - bleed: InputSignalWithTransform<boolean, unknown>
@@ -982,6 +983,7 @@
 - FOLD_MINUTES_PER_DAY (value)
 - FOLD_MOBILE_QUERIES (value)
 - FOLD_MOTION_TOKENS (value)
+- FOLD_PAGE_LAYOUT_DEFAULTS (value)
 - FOLD_PAGINATOR_DEFAULT_LABELS (value)
 - FOLD_PAGINATOR_LABELS (value)
 - FOLD_PALETTE_DEFAULT (value)
@@ -1124,6 +1126,8 @@
 - FoldOverlapInput (interface)
 - FoldOverlapSlot (interface)
 - FoldPageItem (type)
+- FoldPageLayoutDefaults (interface)
+- FoldPageTitleDisplay (type)
 - FoldPaginatorLabels (interface)
 - FoldPaletteInput (type)
 - FoldPanelConfig (interface)
@@ -1208,6 +1212,7 @@
 - provideFoldDataTableLabels (function)
 - provideFoldIcons (function)
 - provideFoldInlineConfirmLabels (function)
+- provideFoldPageLayoutDefaults (function)
 - provideFoldPaginatorLabels (function)
 - provideFoldPalette (function)
 - provideFoldPanelDefaults (function)

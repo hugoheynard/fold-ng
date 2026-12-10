@@ -1,10 +1,16 @@
 import {
   booleanAttribute,
   Component,
+  computed,
   contentChild,
   Directive,
+  inject,
   input,
 } from "@angular/core";
+import {
+  FOLD_PAGE_LAYOUT_DEFAULTS,
+  type FoldPageTitleDisplay,
+} from "./page-layout-defaults";
 import { FoldIconComponent } from "../../foundations/icon/icon.component";
 import type { FoldIconName } from "../../foundations/icon/builtin-icons";
 
@@ -113,6 +119,7 @@ export class FoldPageTitleDirective {}
     "[attr.data-separator]": "separator() ? '' : null",
     "[attr.data-header-band]": "headerBand() ? '' : null",
     "[attr.data-header-bleed]": "headerBleed() ? '' : null",
+    "[attr.data-title-display]": "resolvedTitleDisplay()",
   },
   templateUrl: "./page-layout.component.html",
   styleUrl: "./page-layout.component.scss",
@@ -176,6 +183,22 @@ export class FoldPageLayoutComponent {
    *   dropped into a non-scrolling `stage` shell or a bare fixed-height frame.
    */
   readonly scroll = input<"flow" | "own">("flow");
+
+  /**
+   * Show the title, or keep it for assistive technology only — see
+   * {@link FoldPageTitleDisplay}. Unset, it follows
+   * `provideFoldPageLayoutDefaults`, then `"visible"`. A hidden header with no
+   * eyebrow and no actions takes no room and no gap.
+   */
+  readonly titleDisplay = input<FoldPageTitleDisplay | undefined>(undefined);
+
+  private readonly defaults = inject(FOLD_PAGE_LAYOUT_DEFAULTS, {
+    optional: true,
+  });
+
+  protected readonly resolvedTitleDisplay = computed<FoldPageTitleDisplay>(
+    () => this.titleDisplay() ?? this.defaults?.titleDisplay ?? "visible",
+  );
 
   /** A projected `[pageTitle]`, if any — switches the header on for a custom
    *  title even without the `title` input. */

@@ -120,6 +120,14 @@
         <button
           type="button"
           class="pl-chip"
+          [class.is-on]="titleHidden()"
+          (click)="titleHidden.set(!titleHidden())"
+        >
+          titleDisplay="hidden"
+        </button>
+        <button
+          type="button"
+          class="pl-chip"
           [class.is-on]="showActions()"
           (click)="showActions.set(!showActions())"
         >
@@ -230,6 +238,7 @@
           [separator]="separator()"
           [headerBleed]="headerBleed()"
           [headerBand]="headerBand()"
+          [titleDisplay]="titleHidden() ? 'hidden' : 'visible'"
         >
           @if (headerMode() === "custom") {
           <span pageTitle class="pl-custom-title">

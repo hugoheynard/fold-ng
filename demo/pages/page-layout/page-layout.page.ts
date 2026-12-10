@@ -69,6 +69,7 @@ export default class PageLayoutPage {
   protected readonly headerBleed = signal(false);
   /** The header on the band ground — an elevation, not a surface. */
   protected readonly headerBand = signal(false);
+  protected readonly titleHidden = signal(false);
   protected readonly showActions = signal(true);
   /**
    * The eyebrow's trail — ancestors ONLY (`[currentPage]="false"`), because the
@@ -152,8 +153,9 @@ export default class PageLayoutPage {
       const rule = this.separator() ? " separator" : "";
       const bleed = this.headerBleed() ? " headerBleed" : "";
       const band = this.headerBand() ? " headerBand" : "";
+      const hidden = this.titleHidden() ? ' titleDisplay="hidden"' : "";
       lines.push(
-        `<fold-page-layout${icon} title="Billing"${rule}${bleed}${band}>`,
+        `<fold-page-layout${icon} title="Billing"${rule}${bleed}${band}${hidden}>`,
       );
     }
     if (this.showEyebrow()) {
