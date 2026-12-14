@@ -1,3 +1,4 @@
+import type { FoldIconTone } from "../../../src/public-api";
 import { Component, inject, signal, ViewEncapsulation } from "@angular/core";
 import { KindBadgeComponent } from "../../components/kind-badge.component";
 import {
@@ -72,6 +73,16 @@ const DEMO_ICON =
   encapsulation: ViewEncapsulation.None,
 })
 export default class IconsPage {
+  protected readonly iconTones: readonly FoldIconTone[] = [
+    "primary",
+    "secondary",
+    "muted",
+    "faded",
+    "success",
+    "warning",
+    "alert",
+  ];
+
   private readonly registry = inject(FoldIconRegistry);
   /** Opens the shell-level icon devtool overlay (shared with the primary rail). */
   protected readonly devtools = inject(GalleryDevtools);

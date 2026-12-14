@@ -9,7 +9,8 @@ export type FoldIconSize = "xs" | "sm" | "md" | "lg" | "xl" | number;
 
 /** Semantic tint. Unset = inherit the context's `currentColor` (the default —
  *  an icon matches whatever it sits in); set it to override with a role colour. */
-export type FoldIconTone = "primary" | "secondary" | "muted" | "faded";
+export type FoldIconTone =
+  "primary" | "secondary" | "muted" | "faded" | "success" | "warning" | "alert";
 
 /** Tone → the semantic text/role colour token it paints with. */
 const TONE_COLOR: Record<FoldIconTone, string> = {
@@ -17,6 +18,11 @@ const TONE_COLOR: Record<FoldIconTone, string> = {
   secondary: "var(--fold-color-text-secondary)",
   muted: "var(--fold-color-text-muted)",
   faded: "var(--fold-color-text-faded)",
+  // Les tons de statut prennent le `*-text` du rôle : l'encre lisible sur la
+  // page, pas la couleur pleine faite pour un fond.
+  success: "var(--fold-color-success-text)",
+  warning: "var(--fold-color-warning-text)",
+  alert: "var(--fold-color-alert-text)",
 };
 
 /** Preset → `--fold-icon-size-*` token, with a px fallback so an icon still

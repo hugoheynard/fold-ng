@@ -66,6 +66,22 @@ describe("FoldIconComponent", () => {
   });
 });
 
+describe("FoldIconComponent — tons de statut et icône swap", () => {
+  it.each([
+    ["success", "var(--fold-color-success-text)"],
+    ["warning", "var(--fold-color-warning-text)"],
+    ["alert", "var(--fold-color-alert-text)"],
+  ])("le ton %s peint l'encre de son rôle", (tone, color) => {
+    const el = mount("swap", { tone }).fixture.nativeElement as HTMLElement;
+    expect(el.style.color).toBe(color);
+  });
+
+  it("« swap » (deux flèches opposées) est une icône du jeu intégré", () => {
+    const use = mount("swap").root.querySelector("use");
+    expect(use?.getAttribute("href")).toBe("#fold-icon-swap");
+  });
+});
+
 describe("FoldIconRegistry (consumer extensibility)", () => {
   it("resolves a runtime-registered custom icon reactively", () => {
     const reg = TestBed.inject(FoldIconRegistry);

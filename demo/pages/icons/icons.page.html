@@ -107,6 +107,17 @@
         </div>
 
         <div class="gal-cell">
+          <span class="gal-tag">tone</span>
+          <div class="icon-colors">
+            @for (t of iconTones; track t) {
+            <span class="icol" [title]="t">
+              <fold-icon name="swap" size="lg" [tone]="t" />
+            </span>
+            }
+          </div>
+        </div>
+
+        <div class="gal-cell">
           <span class="gal-tag">color · inherits currentColor</span>
           <div class="icon-colors">
             @for (t of iconColorTokens; track t) {
