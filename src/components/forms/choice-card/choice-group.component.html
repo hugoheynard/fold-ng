@@ -1,0 +1,12 @@
+@if (label() && !labelledBy()) {
+  <span class="label" [id]="labelId">{{ label() }}</span>
+}
+<div
+  class="grid"
+  role="radiogroup"
+  [attr.aria-labelledby]="ariaLabelledBy()"
+  [attr.aria-disabled]="isDisabled() || null"
+  (keydown)="onKeydown($event)"
+>
+  <ng-content />
+</div>

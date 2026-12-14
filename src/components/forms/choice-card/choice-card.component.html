@@ -1,0 +1,10 @@
+<span class="dot" aria-hidden="true"></span>
+<span class="body">
+  <span class="title">
+    <ng-content select="[slot=title]" />
+    {{ title() }}
+  </span>
+  @if (description()) {
+    <span class="description">{{ description() }}</span>
+  }
+</span>

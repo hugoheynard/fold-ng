@@ -148,6 +148,7 @@ const AUTHORED_NAV: readonly GalleryNavGroup[] = [
       { id: "combobox", label: "combobox" },
       { id: "password", label: "password field" },
       { id: "view-toggle", label: "view-toggle" },
+      { id: "choice-card", label: "choice-card" },
       { id: "checkbox", label: "checkbox" },
       { id: "fieldset", label: "fieldset" },
       { id: "slider", label: "slider · range" },

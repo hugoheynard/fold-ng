@@ -61,6 +61,7 @@ const PORTED: Record<string, () => Promise<{ default: Type<unknown> }>> = {
   combobox: () => import("./pages/combobox/combobox.page"),
   password: () => import("./pages/password/password.page"),
   "view-toggle": () => import("./pages/view-toggle/view-toggle.page"),
+  "choice-card": () => import("./pages/choice-card/choice-card.page"),
   avatar: () => import("./pages/avatar/avatar.page"),
   "app-shell": () => import("./pages/app-shell/app-shell.page"),
   panel: () => import("./pages/panel/panel.page"),

@@ -1,0 +1,70 @@
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fold-space-sm);
+  min-height: 48px;
+  padding: var(--fold-space-md) var(--fold-space-lg);
+  border: 1px solid var(--fold-color-border-field);
+  border-radius: var(--fold-radius-md);
+  background: var(--fold-color-surface-card);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+:host(:hover:not(.is-disabled)) {
+  border-color: var(--fold-color-text-faded);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--fold-color-primary);
+  outline-offset: 1px;
+}
+
+:host(.is-checked) {
+  border-color: var(--fold-color-primary);
+  box-shadow: inset 0 0 0 1px var(--fold-color-primary);
+}
+
+:host(.is-disabled) {
+  cursor: not-allowed;
+
+  .body {
+    opacity: 0.5;
+  }
+}
+
+/* La pastille est centrée sur la première ligne du titre (14 px × leading). */
+.dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1.5px solid var(--fold-color-text-faded);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--fold-color-surface-card);
+}
+
+:host(.is-checked) .dot {
+  border: 5px solid var(--fold-color-primary);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--fold-text-base);
+  font-weight: var(--fold-weight-semibold);
+  line-height: var(--fold-leading-snug);
+  color: var(--fold-color-text);
+}
+
+.description {
+  font-size: var(--fold-text-sm);
+  font-weight: var(--fold-weight-regular);
+  color: var(--fold-color-text-secondary);
+}

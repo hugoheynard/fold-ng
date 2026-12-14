@@ -284,6 +284,8 @@ export type {
   FoldViewToggleActiveStyle,
   FoldViewToggleDot,
 } from "./components/forms/view-toggle/view-toggle.component";
+export { FoldChoiceGroupComponent } from "./components/forms/choice-card/choice-group.component";
+export { FoldChoiceCardComponent } from "./components/forms/choice-card/choice-card.component";
 export { FoldCheckboxComponent } from "./components/forms/checkbox/checkbox.component";
 export { FoldFieldsetComponent } from "./components/forms/fieldset/fieldset.component";
 export type {

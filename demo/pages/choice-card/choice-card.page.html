@@ -1,0 +1,93 @@
+<fold-page-layout fluid title="choice-card">
+  <gal-kind-badge titleBadge kind="component" />
+  <p description>
+    <code>fold-choice-group</code> + <code>fold-choice-card</code> — un choix
+    unique dont chaque option dit sa <strong>conséquence</strong>. Un vrai
+    <code>role="radiogroup"</code> : tabindex itinérant, flèches, Espace,
+    toujours une carte choisie. <code>[(value)]</code> ou
+    <code>formControl</code>.
+  </p>
+
+  <div class="gal-cell">
+    <span class="gal-tag">titre riche (slot)</span>
+    <fold-choice-group
+      label="Comment rendre la différence ?"
+      [(value)]="refund"
+    >
+      <fold-choice-card
+        value="credit"
+        description="déduit de la prochaine facture"
+      >
+        <span slot="title"
+          >Avoir de
+          <span style="font-variant-numeric: tabular-nums">12,40 €</span></span
+        >
+      </fold-choice-card>
+      <fold-choice-card
+        value="none"
+        title="Rien à rendre"
+        description="l'écart est absorbé"
+      />
+      <fold-choice-card
+        value="cash"
+        title="Remboursement"
+        description="indisponible sur ce compte"
+        disabled
+      />
+    </fold-choice-group>
+  </div>
+
+  <dev-playground [code]="code()" stage>
+    <div class="np-field" params>
+      <span class="gal-tag">columns</span>
+      <div class="ss-seg">
+        @for (c of columnChoices; track c) {
+        <button
+          type="button"
+          [class.is-on]="columns() === c"
+          (click)="columns.set(c)"
+        >
+          {{ c }}
+        </button>
+        }
+      </div>
+    </div>
+    <div class="np-field" params>
+      <span class="gal-tag">disabled</span>
+      <div class="ss-seg">
+        <button
+          type="button"
+          [class.is-on]="!disabled()"
+          (click)="disabled.set(false)"
+        >
+          off
+        </button>
+        <button
+          type="button"
+          [class.is-on]="disabled()"
+          (click)="disabled.set(true)"
+        >
+          on
+        </button>
+      </div>
+    </div>
+
+    <fold-choice-group
+      label="Les pains au chocolat commandés sont-ils chez le client ?"
+      [columns]="columns()"
+      [disabled]="disabled()"
+      [(value)]="kept"
+    >
+      <fold-choice-card
+        value="gone"
+        title="Non, il en manquait"
+        description="ou ils ont été repris : ils ne sont plus facturés"
+      />
+      <fold-choice-card
+        value="kept"
+        title="Oui, le client les garde"
+        description="les deux articles sont facturés"
+      />
+    </fold-choice-group>
+  </dev-playground>
+</fold-page-layout>
