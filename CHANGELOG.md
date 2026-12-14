@@ -6,7 +6,37 @@ All notable changes to **fold-ng** are documented here. The format follows
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- **`fold-choice-group` + `fold-choice-card` — la carte de choix.** Un choix
+  unique fait de cartes : chaque option porte un titre et sa conséquence en
+  seconde ligne. `role="radiogroup"` nommé par `label` ou `labelledBy`, cartes
+  `role="radio"`, tabindex itinérant, flèches et Espace, toujours une carte
+  choisie. `[(value)]` ou `ControlValueAccessor` ; `columns` (2 par défaut, une
+  seule sous 620 px de large du groupe) ; `disabled` sur le groupe ou la carte ;
+  slot `[slot=title]` pour un titre riche.
+- **`fold-number-input` — `ariaLabel`.** Un nom accessible sans libellé
+  visible, pour un champ dans une cellule de tableau, où `label` se
+  répéterait sur chaque ligne. Ignoré quand `label` est fourni.
+- **`.fold-visually-hidden` / `.fold-visually-hidden-focusable`.** Masqué à
+  l'écran, lu par les lecteurs d'écran. Nouveau fichier `tokens/utilities.css`,
+  importé par `tokens.css` (exposé aussi seul : `fold-ng/tokens/utilities.css`).
+
+- **`fold-icon` — icône `swap`** (deux flèches opposées : échange,
+  remplacement), au trait 2 du jeu `ui`.
+- **`fold-icon` — tons de statut `success`, `warning`, `alert`.** Ils peignent
+  l'encre lisible du rôle (`--fold-color-*-text`) ; plus besoin de poser la
+  couleur sur l'hôte.
+- **`fold-panel-header` — `size="lg"`.** Sous-titre en `text-sm`
+  `text-secondary` pour un dialogue dont le sous-titre se lit ; `md` (défaut)
+  ne change pas.
+
+### Fixed
+
+- **fix(panel): un dialogue central prend la largeur demandée.** Son dock est
+  une grille centrée sur son contenu : `100%` s'y résolvait à la largeur du
+  dialogue lui-même, et `width` était ignorée. La borne est désormais la
+  fenêtre, moins la marge du dock.
 
 ## [0.40.0] - 2026-12-10
 

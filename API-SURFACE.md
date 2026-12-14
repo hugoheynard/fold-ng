@@ -235,6 +235,19 @@
 - items: InputSignal<readonly FoldChecklistItem[]> — required
 - stateLabels: InputSignal<Record<FoldChecklistState, string>>
 
+#### FoldChoiceCardComponent
+- description: InputSignal<string | undefined>
+- disabled: InputSignalWithTransform<boolean, unknown>
+- title: InputSignal<string | undefined>
+- value: InputSignal<string> — required
+
+#### FoldChoiceGroupComponent
+- columns: InputSignalWithTransform<number, unknown>
+- disabled: InputSignalWithTransform<boolean, unknown>
+- label: InputSignal<string | undefined>
+- labelledBy: InputSignal<string | undefined>
+- value: ModelSignal<string | null>
+
 #### FoldChoiceRowComponent
 - activeKey: InputSignal<string> — required
 - ariaLabel: InputSignal<string>
@@ -631,6 +644,7 @@
 
 #### FoldNumberInputComponent
 - align: InputSignal<"center" | "start">
+- ariaLabel: InputSignal<string | undefined>
 - controls: InputSignal<FoldNumberControls>
 - decimals: InputSignal<number | undefined>
 - disabled: InputSignal<boolean>
@@ -715,6 +729,7 @@
 - closed: OutputEmitterRef<void>
 - closeLabel: InputSignal<string | undefined>
 - icon: InputSignal<FoldIconName | undefined>
+- size: InputSignal<"md" | "lg">
 - subtitle: InputSignal<string>
 - title: InputSignal<string> — required
 - variant: InputSignal<"eyebrow" | "title">
