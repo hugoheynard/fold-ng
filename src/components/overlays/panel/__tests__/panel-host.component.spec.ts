@@ -184,6 +184,27 @@ describe("FoldPanelHostComponent", () => {
     expect(rule).toMatch(/place-content:\s*center|justify-content:\s*center/u);
   });
 
+  /**
+   * 🔴 Régression : le dock centré est une grille `place-content: center`, dont
+   * la piste a la largeur du CONTENU ; `min(width, 100%)` s'y résolvait au
+   * dialogue lui-même, et la largeur demandée était ignorée.
+   */
+  it("🔴 un dialogue central se borne à la fenêtre, pas à 100 % de sa piste", () => {
+    const sheet = readFileSync(
+      "src/components/overlays/panel/panel-host.component.scss",
+      "utf8",
+    ).replace(/\/\*[\s\S]*?\*\//gu, "");
+    const rule =
+      sheet
+        .split("}")
+        .find((block) =>
+          /^\s*\.panel\[data-side="center"\]\s*\{/u.test(block),
+        ) ?? "";
+
+    expect(rule).toMatch(/width:\s*min\(var\(--panel-width\),\s*calc\(100vw/u);
+    expect(rule).not.toMatch(/width:\s*min\(var\(--panel-width\),\s*100%\)/u);
+  });
+
   it("renders a grabber for a bottom sheet (and not for a side sheet)", () => {
     present("Bottom", "bottom");
     present("Side", "right");

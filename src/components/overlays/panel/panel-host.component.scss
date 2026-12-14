@@ -139,7 +139,11 @@
    full column. `height: 100%` is right for a sheet anchored to an edge and
    wrong here — a two-line dialog would stand as a full-height slab. */
 .panel[data-side="center"] {
-  width: min(var(--panel-width), 100%);
+  /* Not `100%`: the center dock is a `place-content: center` grid, so its track
+     is as wide as the CONTENT and `100%` resolves to the dialog itself — any
+     requested `width` collapsed to the content's width. Bound it by the
+     viewport, minus the dock's padding. */
+  width: min(var(--panel-width), calc(100vw - 2 * var(--fold-space-lg)));
   height: auto;
   max-height: min(85dvh, 44rem);
   border: 1px solid var(--fold-color-glass-border);
