@@ -126,6 +126,29 @@
   </fold-page-section>
 
   <fold-page-section
+    title="Panel header · size"
+    description='size="lg" : le sous-titre passe en text-sm text-secondary, pour une phrase à lire. md (défaut) garde la méta discrète.'
+  >
+    <div class="pf-demos">
+      <div class="pf-frame">
+        <span class="pf-label">size="md" (default)</span>
+        <fold-panel-header
+          title="Revoir le bon remis"
+          subtitle="Commande 1042 · livrée ce matin"
+        />
+      </div>
+      <div class="pf-frame">
+        <span class="pf-label">size="lg"</span>
+        <fold-panel-header
+          size="lg"
+          title="Revoir le bon remis"
+          subtitle="Commande 1042 · livrée ce matin"
+        />
+      </div>
+    </div>
+  </fold-page-section>
+
+  <fold-page-section
     title="Panel footer"
     description="fold-panel-footer pairs with fold-panel-header: the tokenised action bar at a panel's bottom edge (top border + padding + alignment). It sits with flex:none, so it stays pinned while the body scrolls — no sticky."
   >

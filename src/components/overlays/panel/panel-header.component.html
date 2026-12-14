@@ -1,4 +1,8 @@
-<header class="ph" [class.ph--eyebrow]="variant() === 'eyebrow'">
+<header
+  class="ph"
+  [class.ph--eyebrow]="variant() === 'eyebrow'"
+  [class.ph--lg]="size() === 'lg'"
+>
   <div class="ph__titles">
     <div class="ph__titleRow">
       @if (icon(); as ic) {

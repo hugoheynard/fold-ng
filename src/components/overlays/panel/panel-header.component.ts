@@ -67,6 +67,13 @@ export class FoldPanelHeaderComponent {
   readonly subtitle = input<string>("");
   /** Optional leading icon (an {@link FoldIconComponent} name). */
   readonly icon = input<FoldIconName | undefined>(undefined);
+  /**
+   * Échelle du sous-titre. `md` (défaut) : sous-titre en `text-xs` atténué,
+   * une méta discrète (un numéro, une date). `lg` : sous-titre en `text-sm`
+   * `text-secondary`, pour un dialogue dont le sous-titre est une phrase à
+   * lire. Le titre reste en `text-lg` semi-gras dans les deux cas.
+   */
+  readonly size = input<"md" | "lg">("md");
   /** `title` (large descriptive) or `eyebrow` (compact uppercased label). */
   readonly variant = input<"title" | "eyebrow">("title");
   /**

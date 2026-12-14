@@ -5,6 +5,7 @@ import {
   FoldPageLayoutComponent,
   FoldPageSectionComponent,
   FoldPanelFooterComponent,
+  FoldPanelHeaderComponent,
   FoldPanelHostComponent,
   type FoldPanelHostService,
 } from "../../../src/public-api";
@@ -38,6 +39,7 @@ interface DemoPanelConfig {
     FoldPanelHostComponent,
     FoldButtonComponent,
     FoldPanelFooterComponent,
+    FoldPanelHeaderComponent,
     FoldPageLayoutComponent,
     FoldPageSectionComponent,
   ],

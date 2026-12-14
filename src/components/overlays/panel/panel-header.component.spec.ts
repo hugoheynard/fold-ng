@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { Component, type Provider } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { describe, it, expect, vi } from "vitest";
@@ -14,6 +15,7 @@ import type { FoldIconName } from "../../foundations/icon/builtin-icons";
       [title]="title"
       [subtitle]="subtitle"
       [variant]="variant"
+      [size]="size"
       [icon]="icon"
       [closeLabel]="closeLabel"
       (closed)="closedCount = closedCount + 1"
@@ -31,6 +33,7 @@ class HostComponent {
   title = "Titre";
   subtitle = "";
   variant: "title" | "eyebrow" = "title";
+  size: "md" | "lg" = "md";
   icon: FoldIconName | undefined = undefined;
   closeLabel: string | undefined = undefined;
   withActions = false;
@@ -81,6 +84,24 @@ describe("FoldPanelHeaderComponent", () => {
         .host.querySelector(".ph")
         ?.classList.contains("ph--eyebrow"),
     ).toBe(true);
+  });
+
+  it("size=lg pose la classe qui agrandit le sous-titre ; md par défaut ne la pose pas", () => {
+    expect(
+      setup().host.querySelector(".ph")?.classList.contains("ph--lg"),
+    ).toBe(false);
+    expect(
+      setup({ size: "lg", subtitle: "Commande 1042" })
+        .host.querySelector(".ph")
+        ?.classList.contains("ph--lg"),
+    ).toBe(true);
+    const sheet = readFileSync(
+      "src/components/overlays/panel/panel-header.component.scss",
+      "utf8",
+    );
+    expect(sheet).toMatch(
+      /\.ph--lg \.ph__subtitle \{[^}]*font-size: var\(--fold-text-sm\)[^}]*color: var\(--fold-color-text-secondary\)/u,
+    );
   });
 
   it("shows the leading icon only when provided", () => {

@@ -47,6 +47,10 @@
   color: var(--fold-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
+.ph--lg .ph__subtitle {
+  font-size: var(--fold-text-sm);
+  color: var(--fold-color-text-secondary);
+}
 .ph__desc {
   margin-top: var(--fold-space-sm);
   font-size: var(--fold-text-sm);
