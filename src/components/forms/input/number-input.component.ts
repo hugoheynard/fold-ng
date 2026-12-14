@@ -89,6 +89,13 @@ export class FoldNumberInputComponent implements FormValueControl<
 
   /** Optional label displayed above the input. */
   readonly label = input<string>();
+  /**
+   * Nom accessible du champ quand il n'a **pas** de libellé visible — une
+   * cellule de tableau, où un `label` se répéterait sur chaque ligne. Posé en
+   * `aria-label` sur le `<input>` ; ignoré quand `label` est fourni (le
+   * `<label for>` nomme déjà le champ, et deux noms se contrediraient).
+   */
+  readonly ariaLabel = input<string>();
   /** Show a required marker on the label (and set the native `required`). */
   readonly required = input(false, { transform: booleanAttribute });
   /** Show a lighter `(optional)` marker on the label (ignored when required). */

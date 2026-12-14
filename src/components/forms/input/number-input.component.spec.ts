@@ -374,3 +374,31 @@ describe("FoldNumberInputComponent", () => {
     warn.mockRestore();
   });
 });
+
+@Component({
+  standalone: true,
+  imports: [FoldNumberInputComponent],
+  template: `<fold-number-input
+      ariaLabel="Quantité partie — Croissant"
+      [(value)]="qty"
+    />
+    <fold-number-input label="Visible" ariaLabel="Ignoré" [(value)]="qty" />`,
+})
+class AriaLabelHostComponent {
+  readonly qty = signal<number | null>(2);
+}
+
+describe("FoldNumberInputComponent — ariaLabel", () => {
+  it("nomme un champ sans libellé visible, et s'efface devant un label", () => {
+    const fixture = TestBed.createComponent(AriaLabelHostComponent);
+    fixture.detectChanges();
+    const inputs = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll("input"),
+    );
+    expect(inputs[0]?.getAttribute("aria-label")).toBe(
+      "Quantité partie — Croissant",
+    );
+    expect(inputs[0]?.labels?.length ?? 0).toBe(0);
+    expect(inputs[1]?.hasAttribute("aria-label")).toBe(false);
+  });
+});

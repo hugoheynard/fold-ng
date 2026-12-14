@@ -64,6 +64,7 @@
         [attr.required]="required() || null"
         [attr.aria-invalid]="errorMessage() ? true : null"
         [attr.aria-describedby]="describedBy()"
+        [attr.aria-label]="label() ? null : (ariaLabel() ?? null)"
         [value]="value()"
         (input)="onInputChange($event)"
         (blur)="onBlur()"
