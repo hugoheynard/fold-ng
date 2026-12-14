@@ -1,0 +1,23 @@
+/* ============================================================
+   fold · Utilitaires globaux
+   ------------------------------------------------------------
+   Les rares classes qu'une app pose elle-même, faute d'un composant
+   qui les porterait. Préfixées `fold-` comme tout le reste.
+   ============================================================ */
+
+/* Masqué à l'écran, lu par les lecteurs d'écran : un en-tête de colonne
+   implicite, un libellé qu'un tableau répéterait sur chaque ligne. Jamais
+   `display: none`, qui le retirerait aussi de l'arbre d'accessibilité.
+   `.fold-visually-hidden-focusable` réapparaît au focus (lien d'évitement). */
+.fold-visually-hidden,
+.fold-visually-hidden-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

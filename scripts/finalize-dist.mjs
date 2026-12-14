@@ -59,6 +59,7 @@ pkg.exports = {
   "./tokens/primitives.css": "./tokens/primitives.css",
   "./tokens/scales.css": "./tokens/scales.css",
   "./tokens/semantic.css": "./tokens/semantic.css",
+  "./tokens/utilities.css": "./tokens/utilities.css",
 };
 
 // The `./devtools` secondary entry. ng-packagr flattens its module id — the
