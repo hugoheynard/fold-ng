@@ -150,6 +150,8 @@
 .folddt-th-plain.right {
   justify-content: flex-end;
   width: 100%;
+  /* The padding counts in the full width, or the name runs past the edge. */
+  box-sizing: border-box;
 }
 
 .folddt-arrow {
@@ -228,6 +230,53 @@
       --fold-data-table-column-rule,
       color-mix(in srgb, var(--fold-color-border-subtle) 55%, transparent)
     );
+}
+
+/* Footer (opt-in) — the closing line, under the columns it sums up. */
+.folddt-foot {
+  padding: var(--fold-space-md) var(--fold-space-lg);
+  border-top: 1px solid var(--fold-color-border);
+  background: var(--fold-color-surface-subtle);
+  color: var(--fold-color-text);
+  font-weight: var(--fold-weight-semibold);
+  text-align: left;
+  white-space: nowrap;
+}
+.folddt-foot.is-numeric,
+.folddt-foot.right {
+  text-align: right;
+}
+.folddt-foot.is-numeric {
+  font-variant-numeric: tabular-nums;
+}
+.folddt-foot.center {
+  text-align: center;
+}
+.folddt--compact .folddt-foot {
+  padding: var(--fold-space-sm) var(--fold-space-md);
+}
+.folddt-cardfoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--fold-space-md);
+  margin: 0;
+  padding: var(--fold-space-md) var(--fold-space-lg);
+  font-weight: var(--fold-weight-semibold);
+}
+.folddt-cardfoot dt {
+  color: var(--fold-color-text-muted);
+  font-size: var(--fold-text-2xs);
+  font-weight: var(--fold-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--fold-tracking-caps);
+}
+.folddt-cardfoot dd {
+  margin: 0;
+}
+.folddt-cardfoot dd.is-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Hover (default on) — wins over zebra + tone tint. */

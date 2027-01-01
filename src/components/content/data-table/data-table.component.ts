@@ -18,6 +18,7 @@ import { NgClass, NgTemplateOutlet } from "@angular/common";
 import { FoldDataTableCellDirective } from "./data-table-cell.directive";
 import { FoldDataTableRowCardDirective } from "./data-table-row-card.directive";
 import { FoldDataTableRowDetailDirective } from "./data-table-row-detail.directive";
+import { FoldDataTableFootCellDirective } from "./data-table-foot-cell.directive";
 import { FoldDataTableRowNoteDirective } from "./data-table-row-note.directive";
 import { focusAdjacentRow, focusEdgeRow } from "./data-table-keyboard";
 import { observeElementWidth } from "../../../dom/observe-element-width";
@@ -303,6 +304,19 @@ export class FoldDataTableComponent<T> {
     }
     return map;
   });
+
+  private readonly footCells = contentChildren(FoldDataTableFootCellDirective);
+  /** Footer templates by column key. Empty: the table has no footer. */
+  protected readonly footMap = computed(
+    () =>
+      new Map(
+        this.footCells().map((cell) => [cell.foldFootCell(), cell.template]),
+      ),
+  );
+  /** The columns that carry a footer cell — what the card layout lists. */
+  protected readonly footColumns = computed(() =>
+    this.columns().filter((column) => this.footMap().has(column.key)),
+  );
 
   private readonly rowNoteTpl = contentChild(FoldDataTableRowNoteDirective);
 

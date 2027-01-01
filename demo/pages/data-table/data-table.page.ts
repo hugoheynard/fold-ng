@@ -9,6 +9,7 @@ import {
   FoldCardComponent,
   FoldDataTableCellDirective,
   FoldDataTableComponent,
+  FoldDataTableFootCellDirective,
   FoldDataTableRowCardDirective,
   FoldDataTableRowDetailDirective,
   FoldDataTableRowNoteDirective,
@@ -68,6 +69,22 @@ const MEMBERS: readonly Member[] = [
   },
 ];
 
+/** One invoice row for the footer demo. */
+interface InvoiceRow {
+  readonly number: string;
+  readonly client: string;
+  readonly cents: number;
+}
+
+const INVOICES: readonly InvoiceRow[] = [
+  { number: "INV-027", client: "Café du Port", cents: 21_923 },
+  { number: "INV-028", client: "Hôtel des Cimes", cents: 125_786 },
+  { number: "INV-029", client: "Maison Rossi", cents: 3_123 },
+];
+
+const euros = (cents: number): string =>
+  (cents / 100).toLocaleString("en-GB", { style: "currency", currency: "EUR" });
+
 const STATUS_META: Record<
   Member["status"],
   {
@@ -93,6 +110,7 @@ const STATUS_META: Record<
     FoldCardComponent,
     FoldDataTableComponent,
     FoldDataTableCellDirective,
+    FoldDataTableFootCellDirective,
     FoldDataTableRowCardDirective,
     FoldDataTableRowDetailDirective,
     FoldDataTableRowNoteDirective,
@@ -110,6 +128,22 @@ export default class DataTablePage {
     { key: "status", label: "Status" },
     { key: "tenure", label: "Months", sortable: true, numeric: true },
   ];
+
+  /* ── footer demo ── */
+  protected readonly invoices = INVOICES;
+  protected readonly invoiceColumns: readonly FoldTableColumn<InvoiceRow>[] = [
+    { key: "number", label: "Invoice", value: (row) => row.number },
+    { key: "client", label: "Client", value: (row) => row.client },
+    {
+      key: "amount",
+      label: "Amount",
+      numeric: true,
+      value: (row) => euros(row.cents),
+    },
+  ];
+  protected readonly invoiceTotal = euros(
+    INVOICES.reduce((sum, row) => sum + row.cents, 0),
+  );
 
   protected readonly rowKey = (row: Member): string => row.id;
   protected readonly rowTone = (row: Member): FoldTableTone =>

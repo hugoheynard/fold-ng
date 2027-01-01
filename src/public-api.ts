@@ -99,6 +99,7 @@ export { FoldDataTableCellDirective } from "./components/content/data-table/data
 export { FoldDataTableRowCardDirective } from "./components/content/data-table/data-table-row-card.directive";
 export { FoldDataTableRowDetailDirective } from "./components/content/data-table/data-table-row-detail.directive";
 export { FoldDataTableRowNoteDirective } from "./components/content/data-table/data-table-row-note.directive";
+export { FoldDataTableFootCellDirective } from "./components/content/data-table/data-table-foot-cell.directive";
 export {
   provideFoldDataTableLabels,
   FOLD_DATA_TABLE_LABELS,

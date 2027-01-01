@@ -335,6 +335,9 @@
 - toolbarSurface: InputSignal<"accent" | "sunken" | "default" | "raised">
 - zebra: InputSignalWithTransform<boolean, unknown>
 
+#### FoldDataTableFootCellDirective
+- foldFootCell: InputSignal<string> — required
+
 #### FoldDataTableRowCardDirective
 - (no input·model·output bindings)
 

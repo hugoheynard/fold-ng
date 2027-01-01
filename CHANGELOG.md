@@ -6,7 +6,19 @@ All notable changes to **fold-ng** are documented here. The format follows
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- **`fold-data-table` — la ligne de total (`foldFootCell`).** Un
+  `<ng-template foldFootCell="<clé>">` par colonne à conclure : la table
+  construit un vrai `<tfoot>`, chaque cellule sous sa colonne. Sans gabarit,
+  pas de pied. En cartes, les cellules se lisent en paires libellé / valeur
+  après la dernière carte. La table ne somme rien : le parent dit le total.
+
+### Fixed
+
+- **`fold-data-table` — l'en-tête d'une colonne `numeric` n'est plus coupé.** Sa
+  largeur pleine ne comptait pas son retrait : sans `box-sizing` global, le nom
+  sortait du bord droit.
 
 ## [0.41.0] - 2026-12-14
 

@@ -215,6 +215,30 @@
             }
           }
         </tbody>
+        @if (footColumns().length > 0) {
+          <tfoot>
+            <tr>
+              @if (selectable()) {
+                <td class="folddt-foot"></td>
+              }
+              @for (col of columns(); track col.key) {
+                <td
+                  class="folddt-foot"
+                  [class.is-numeric]="col.numeric"
+                  [class.right]="col.align === 'right'"
+                  [class.center]="col.align === 'center'"
+                >
+                  @if (footMap().get(col.key); as foot) {
+                    <ng-container [ngTemplateOutlet]="foot" />
+                  }
+                </td>
+              }
+              @if (expandable()) {
+                <td class="folddt-foot"></td>
+              }
+            </tr>
+          </tfoot>
+        }
       </table>
     </div>
   } @else {
@@ -375,6 +399,18 @@
         </li>
       }
     </ul>
+    @if (footColumns().length > 0) {
+      <dl class="folddt-cardfoot">
+        @for (col of footColumns(); track col.key) {
+          <div class="folddt-card-pair">
+            <dt>{{ col.label }}</dt>
+            <dd [class.is-numeric]="col.numeric">
+              <ng-container [ngTemplateOutlet]="footMap().get(col.key)!" />
+            </dd>
+          </div>
+        }
+      </dl>
+    }
   }
 
   @if (loading()) {

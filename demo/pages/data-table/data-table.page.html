@@ -79,6 +79,25 @@
     </fold-data-table>
   </div>
 
+  <!-- ── footer: the closing line ── -->
+  <div class="gal-cell" style="max-width: 640px">
+    <span class="gal-tag">footer · a total under its own column</span>
+    <fold-data-table
+      caption="Invoices of the month"
+      [columns]="invoiceColumns"
+      [rows]="invoices"
+      narrowLayout="cards"
+      [cardsAt]="420"
+    >
+      <!-- The table sums nothing: it holds the rows it was given, and only the
+           parent knows whether they are all of them. -->
+      <ng-template foldFootCell="number"
+        >{{ invoices.length }} invoices</ng-template
+      >
+      <ng-template foldFootCell="amount">{{ invoiceTotal }}</ng-template>
+    </fold-data-table>
+  </div>
+
   <!-- ── live roster: real client-side sort + row click ── -->
   <div class="gal-cell" style="max-width: 640px">
     <span class="gal-tag"
