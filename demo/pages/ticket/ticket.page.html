@@ -1,0 +1,78 @@
+<fold-page-layout fluid title="ticket">
+  <gal-kind-badge titleBadge kind="component" />
+  <p description>
+    A coloured cover and its tear-off stub. The <code>color</code> belongs to
+    the item, not to the theme: the readable ink is derived from it, and the
+    notches are cut out, so the ticket sits on any ground.
+  </p>
+
+  <dev-playground [code]="code()" stage>
+    <div class="np-field" params>
+      <span class="gal-tag">color</span>
+      <div class="ss-seg">
+        @for (c of colors; track c.label) {
+        <button
+          type="button"
+          [class.is-on]="color().label === c.label"
+          (click)="color.set(c)"
+        >
+          {{ c.label }}
+        </button>
+        }
+      </div>
+    </div>
+    <div class="np-field" params>
+      <span class="gal-tag">orientation</span>
+      <div class="ss-seg">
+        @for (o of orientations; track o) {
+        <button
+          type="button"
+          [class.is-on]="orientation() === o"
+          (click)="orientation.set(o)"
+        >
+          {{ o }}
+        </button>
+        }
+      </div>
+    </div>
+    <div class="np-field" params>
+      <span class="gal-tag">artPlacement</span>
+      <div class="ss-seg">
+        @for (p of placements; track p) {
+        <button
+          type="button"
+          [class.is-on]="placement() === p"
+          (click)="placement.set(p)"
+        >
+          {{ p }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <fold-ticket
+      class="tk-demo"
+      heading="Night Session"
+      [color]="color().value"
+      [orientation]="orientation()"
+      [artPlacement]="placement()"
+    >
+      <img foldTicketArt src="/ticket-art.svg" alt="" />
+      <span slot="eyebrow">Friday 5 February, 10 pm</span>
+      <p class="gal-body">Main hall — from €20</p>
+      <a foldButton size="xl" block href="#">Get a ticket</a>
+    </fold-ticket>
+  </dev-playground>
+
+  <div class="gal-cell">
+    <span class="gal-tag">three in a row, on a coloured ground</span>
+    <div class="tk-ground">
+      @for (c of colors.slice(1, 4); track c.label) {
+      <fold-ticket heading="Night Session" [color]="c.value">
+        <span slot="eyebrow">Friday 5 February</span>
+        <p class="gal-body">Cut out, not painted.</p>
+      </fold-ticket>
+      }
+    </div>
+  </div>
+</fold-page-layout>

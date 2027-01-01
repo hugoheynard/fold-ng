@@ -90,13 +90,15 @@ set `data-theme` on an ancestor — usually `<html>`:
 <html data-theme="lumen"></html>
 ```
 
-Five themes ship: `umbra` (the dark base, no attribute), `lumen` (light),
+Six themes ship: `umbra` (the dark base, no attribute), `lumen` (light),
 `bubbly` (festive lavender, violet brand, rounded), `navi` (dark chrome, light
-page) and `titan` (brushed titanium — a light brushed-steel ground with a
+page), `titan` (brushed titanium — a light brushed-steel ground with a
 frameless top and floating rails, bright cards, a heat-anodized copper-orange
-brand, solid steel borders, iPhone-soft corners). The extras exist to prove the point — each
-is the umbra or lumen block with its primitive families re-pointed. Adding a
-sixth is a new `[data-theme]` block in `semantic.css` plus the primitives it
+brand, solid steel borders, iPhone-soft corners) and `poster` (a public page
+whose content brings the colour — ice ground, flat white cards, one black ink
+for text and actions). The extras exist to prove the point — each
+is the umbra or lumen block with its primitive families re-pointed. Adding
+one is a new `[data-theme]` block in `semantic.css` plus the primitives it
 names.
 
 `bubbly` and `navi` also change their corners, and `navi` its depth — **radius
@@ -166,7 +168,7 @@ it is replacing, no cycle:
 ```
 
 Every value is a `color-mix` of the captured pair, so it is **derived, not
-authored** — one definition holds on all five themes, and the surface/band steps
+authored** — one definition holds on all six themes, and the surface/band steps
 stay a lighter shade of the accent (gradation kept in-hue).
 
 ### Overriding per theme
@@ -316,6 +318,7 @@ ships it.
 | a **"what is this?"** help bubble                                | `fold-info` (the `i` → popover; also the `info` input on every labelled field)                                      |
 | a transient **toast**                                            | `fold-toast` + `FoldToastService`                                                                                   |
 | a **card** · titled info card · page **splash**                  | `fold-card` · `fold-context-card` · `fold-hero-section` (bordered → `fold-hero-card`)                               |
+| a **ticket** · an announcement with its cover                    | `fold-ticket`                                                                                                       |
 | in-page **tabs** · a routed **nav bar** · a segmented control    | `fold-tabs` · `fold-view-nav` · `fold-view-toggle` / `fold-choice-row`                                              |
 | a **breadcrumb** trail (routerLink or href)                      | `fold-breadcrumb` (`[items]`, last = current page)                                                                  |
 | a **"← Back"** link (route, href, or history)                    | `fold-back-link` (`routerLink` / `href` / history-back button)                                                      |
@@ -340,6 +343,7 @@ ships it.
 | `FoldNavLayoutComponent`                                 | `fold-nav-layout`                        | Places a bar (`[tabNav]` — a `fold-view-nav` or a `fold-tabs`) with its content — `placement="top"` or a `side` rail that folds back on top (hysteretic, on its own width) below `foldAt`. `exportAs="foldNavLayout"` exposes `stacked()` so the projected bar follows in one binding.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `FoldCardComponent`                                      | `fold-card`                              | Raised content surface (`surface` = `card`/`sunken`/`accent`, hairline border, consistent radius). `accent` is an **auto-inverting** accent-filled card: the whole content sub-tree re-points to a compatible on-accent palette (text, borders, band gradation, nested buttons/links/icon-tiles) — every value a `color-mix` of the accent, so it holds on all themes (see [auto-inverting surfaces](#auto-inverting-surfaces)). Optional projected `[cardHeader]`/`[cardFooter]` bands with per-band chrome (`separators`/`raisedBands` = `none`/`header`/`footer`/`both`); the body padding never shifts when a band toggles. `interactive` makes the whole card an accessible button (`role`/`tabindex`, focus ring, Enter/Space/click → `(activated)`). |
 | `FoldContextCardComponent`                               | `fold-context-card`                      | Titled info card: icon header + body + optional footer action.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `FoldTicketComponent` · `FoldTicketArtDirective`         | `fold-ticket` · `img[foldTicketArt]`     | A coloured cover and its tear-off stub, with a perforation and two notches cut out of it — an event card, an order recap, a ticket. `color` is data: the readable ink is derived. Vertical or horizontal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `FoldHeroCardComponent`                                  | `fold-hero-card`                         | Prominent header **card** — bordered surface × accent overlay + optional accent bar. (For a full-bleed page splash, see `fold-hero-section`.)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `FoldElementTitleComponent`                              | `fold-element-title`                     | Uppercase section/card mini-title (eyebrow · bar variants).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `FoldFieldListComponent` / `…Field`                      | `fold-field-list`                        | Read-only `dl/dt/dd` recap — label/value pairs (`[empty]` placeholder). The _display_ half of a record; `fold-input` is the _edit_ half.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |

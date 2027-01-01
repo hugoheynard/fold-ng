@@ -475,7 +475,7 @@
 - open: ModelSignal<boolean>
 - password: InputSignalWithTransform<boolean, unknown>
 - placeholder: InputSignal<string | undefined>
-- size: InputSignal<FoldButtonSize>
+- size: InputSignal<"sm" | "md" | "lg">
 
 #### FoldInputComponent
 - align: InputSignal<"center" | "start">
@@ -874,7 +874,7 @@
 - activeStyle: InputSignal<"folder" | "underline" | "fill">
 - background: InputSignal<"surface" | "transparent">
 - collapsed: InputSignalWithTransform<boolean, unknown>
-- direction: InputSignal<"auto" | "vertical" | "horizontal">
+- direction: InputSignal<"vertical" | "horizontal" | "auto">
 - justify: InputSignal<"start" | "stretch">
 - size: InputSignal<"comfortable" | "compact">
 - sticky: InputSignalWithTransform<boolean, unknown>
@@ -897,6 +897,16 @@
 - touched: ModelSignal<boolean>
 - value: ModelSignal<string>
 - variant: InputSignal<"default" | "panel">
+
+#### FoldTicketArtDirective
+- (no input·model·output bindings)
+
+#### FoldTicketComponent
+- artPlacement: InputSignal<FoldTicketArtPlacement>
+- color: InputSignal<string | undefined>
+- heading: InputSignal<string> — required
+- headingLevel: InputSignal<number>
+- orientation: InputSignal<FoldTicketOrientation>
 
 #### FoldTimeComponent
 - disabled: InputSignal<boolean>
@@ -958,7 +968,7 @@
 - activeStyle: InputSignal<"underline" | "fill">
 - background: InputSignal<"surface" | "transparent">
 - collapsed: InputSignalWithTransform<boolean, unknown>
-- direction: InputSignal<"auto" | "vertical" | "horizontal">
+- direction: InputSignal<"vertical" | "horizontal" | "auto">
 - items: InputSignal<readonly FoldViewNavItem[]> — required
 - justify: InputSignal<"start" | "stretch">
 - size: InputSignal<"comfortable" | "compact">
@@ -1198,6 +1208,8 @@
 - FoldTemplatePanelDescriptor (interface)
 - FoldTextToken (type)
 - foldTextVar (function)
+- FoldTicketArtPlacement (type)
+- FoldTicketOrientation (type)
 - FoldTimeGrid (interface)
 - FoldTimeGridColumn (interface)
 - FoldTimeGridOptions (interface)

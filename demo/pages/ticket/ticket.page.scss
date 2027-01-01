@@ -1,0 +1,19 @@
+.tk-demo {
+  --fold-ticket-cover-min-height: 320px;
+  max-width: 360px;
+  margin-inline: auto;
+
+  &.is-horizontal {
+    --fold-ticket-cover-min-height: 240px;
+    max-width: 620px;
+  }
+}
+
+.tk-ground {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--fold-space-xl);
+  padding: var(--fold-space-2xl);
+  border-radius: var(--fold-radius-lg);
+  background: var(--fold-color-info);
+}

@@ -1,0 +1,16 @@
+<div class="ticket">
+  <div class="cover">
+    <div class="front">
+      <div class="eyebrow"><ng-content select="[slot=eyebrow]" /></div>
+      <h2
+        class="heading"
+        [attr.aria-level]="headingLevel() === 2 ? null : headingLevel()"
+      >
+        {{ heading() }}
+      </h2>
+      <ng-content select="[slot=cover]" />
+    </div>
+    <div class="art"><ng-content select="img[foldTicketArt]" /></div>
+  </div>
+  <div class="stub"><ng-content /></div>
+</div>

@@ -1,0 +1,166 @@
+/* Two halves and a perforation. Each half carries ITS OWN quarter-circles as a
+   mask: the seam sits wherever the content puts it, and a mask on the host would
+   have to know that height. Cut, not painted — the ground shows through, so the
+   ticket is right on any background. */
+:host {
+  --_notch: calc(var(--fold-ticket-notch, 26px) / 2);
+  --_radius: var(--fold-ticket-radius, var(--fold-radius-lg));
+  --_pad: var(--fold-ticket-padding, var(--fold-space-xl));
+  --_fill: var(--_cover, var(--fold-color-brand));
+  --_on-fill: var(--_ink, var(--fold-color-on-brand));
+  --_hole: transparent calc(var(--_notch) - 0.5px), black var(--_notch);
+
+  display: flex;
+  min-width: 0;
+}
+
+.ticket {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A mask layer is opaque except at its notch; `intersect` keeps both holes. */
+.cover,
+.stub {
+  mask-composite: intersect;
+}
+
+.cover {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--fold-ticket-cover-min-height, 0);
+  overflow: clip;
+  background: var(--_fill);
+  color: var(--_on-fill);
+  border-radius: var(--_radius) var(--_radius) 0 0;
+  mask-image:
+    radial-gradient(circle at 0 100%, var(--_hole)),
+    radial-gradient(circle at 100% 100%, var(--_hole));
+}
+
+/* Under the heading by default: no picture can then eat the text, whatever the
+   consumer uploads. The image is out of flow in its box, so its own height never
+   stretches the cover — the box takes what the heading leaves. */
+.art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: var(--fold-ticket-art-min-height, 160px);
+}
+:host(.art-behind) .art {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.art:empty {
+  display: none;
+}
+
+/* The front is the heading's container: its size follows the TICKET, not the
+   viewport, so three in a row and one on a phone both fit their width. */
+.front {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  min-width: 0;
+  padding: var(--_pad);
+  container-type: inline-size;
+}
+
+.eyebrow {
+  font-weight: var(--fold-weight-bold);
+  margin-bottom: var(--fold-space-sm);
+}
+.eyebrow:empty {
+  display: none;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--fold-font-display);
+  font-size: var(
+    --fold-ticket-heading-size,
+    clamp(var(--fold-text-2xl), 25cqi, var(--fold-text-display-md))
+  );
+  font-weight: var(--fold-ticket-heading-weight, var(--fold-weight-extrabold));
+  font-stretch: var(--fold-ticket-heading-stretch, normal);
+  line-height: var(--fold-ticket-heading-leading, var(--fold-leading-none));
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.stub {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fold-space-md);
+  min-width: 0;
+  padding: var(--_pad);
+  background: var(--fold-color-surface-card);
+  color: var(--fold-color-text);
+  border-radius: 0 0 var(--_radius) var(--_radius);
+  mask-image:
+    radial-gradient(circle at 0 0, var(--_hole)),
+    radial-gradient(circle at 100% 0, var(--_hole));
+}
+
+/* The perforation straddles the seam from the stub's side. */
+.stub::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 3px dashed var(--fold-color-text);
+}
+
+/* Lying down takes room: below 420px of its OWN width, two halves leave a
+   heading that breaks inside a word, so the ticket stands back up. A container
+   needs a definite width, hence `width: 100%` on this orientation only. */
+:host(.is-horizontal) {
+  width: 100%;
+  container: fold-ticket / inline-size;
+}
+
+@container fold-ticket (min-width: 420px) {
+  .ticket {
+    flex-direction: row;
+  }
+  .cover {
+    flex: 1 1 50%;
+    border-radius: var(--_radius) 0 0 var(--_radius);
+    mask-image:
+      radial-gradient(circle at 100% 0, var(--_hole)),
+      radial-gradient(circle at 100% 100%, var(--_hole));
+  }
+  .stub {
+    flex: 1 1 50%;
+    border-radius: 0 var(--_radius) var(--_radius) 0;
+    mask-image:
+      radial-gradient(circle at 0 0, var(--_hole)),
+      radial-gradient(circle at 0 100%, var(--_hole));
+  }
+  .stub::before {
+    inset: 0 auto 0 0;
+    border-top: 0;
+    border-left: 3px dashed var(--fold-color-text);
+  }
+}
+
+/* High contrast drops both fills: an outline keeps the two halves visible. */
+@media (forced-colors: active) {
+  .cover,
+  .stub {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* On paper a ticket keeps its colours: the cover is the thing being printed. */
+@media print {
+  .cover,
+  .stub {
+    print-color-adjust: exact;
+  }
+}

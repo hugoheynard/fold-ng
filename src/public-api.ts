@@ -70,6 +70,12 @@ export type {
   FoldCardBandChrome,
   FoldCardBandChromeInput,
 } from "./components/content/card/card.component";
+export {
+  FoldTicketComponent,
+  type FoldTicketArtPlacement,
+  type FoldTicketOrientation,
+} from "./components/content/ticket/ticket.component";
+export { FoldTicketArtDirective } from "./components/content/ticket/ticket-art.directive";
 export { FoldContextCardComponent } from "./components/content/context-card/context-card.component";
 export { FoldElementTitleComponent } from "./components/content/element-title/element-title.component";
 export { FoldFileDropzoneComponent } from "./components/forms/file-dropzone/file-dropzone.component";

@@ -89,6 +89,7 @@ const AUTHORED_NAV: readonly GalleryNavGroup[] = [
       { id: "card", label: "card" },
       { id: "hero-card", label: "hero-card" },
       { id: "context-card", label: "context-card" },
+      { id: "ticket", label: "ticket", since: "0.43.0" },
       { id: "element-title", label: "element-title" },
       { id: "field", label: "field · field-list" },
       { id: "badges", label: "badge · status · icon" },

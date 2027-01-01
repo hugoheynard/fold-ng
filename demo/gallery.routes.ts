@@ -24,6 +24,7 @@ const PORTED: Record<string, () => Promise<{ default: Type<unknown> }>> = {
   "page-section": () => import("./pages/page-section/page-section.page"),
   "hero-section": () => import("./pages/hero-section/hero-section.page"),
   card: () => import("./pages/card/card.page"),
+  ticket: () => import("./pages/ticket/ticket.page"),
   button: () => import("./pages/button/button.page"),
   "button-icon": () => import("./pages/button-icon/button-icon.page"),
   "inline-confirm": () => import("./pages/inline-confirm/inline-confirm.page"),

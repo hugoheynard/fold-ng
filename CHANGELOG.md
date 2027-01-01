@@ -6,7 +6,21 @@ All notable changes to **fold-ng** are documented here. The format follows
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- **Thème `poster`.** Une affiche sérigraphiée : fond glacier, cartes blanches,
+  une encre noire pour le texte, les boutons pleins et le contour des champs.
+  Coins généreux, aplats sans ombre ; seuls menus et dialogues en gardent une.
+- **`fold-ticket` + `foldTicketArt` — l'affiche et son talon.** Une couverture
+  de la couleur de l'objet (`color`, une donnée ; l'encre lisible s'en déduit),
+  une perforation, deux encoches **découpées** et non peintes, puis le talon.
+  `orientation` verticale ou horizontale ; l'image passe sous le titre, ou
+  derrière (`artPlacement`) ; `headingLevel`, slots `eyebrow` et
+  `cover`. Le titre se règle sur la largeur du billet, pas de l'écran.
+- **`foldButton` — `size="xl"`.** L'action unique d'un écran de téléphone :
+  texte de 20 px, cible de 56 px.
+- **Jetons `--fold-text-display-{sm,md,lg}`** (fluides, au-dessus de 24 px) et
+  **`--fold-font-display`** (`inherit` par défaut).
 
 ## [0.42.0] - 2027-01-01
 
