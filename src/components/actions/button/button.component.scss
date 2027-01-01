@@ -93,6 +93,14 @@
   border-radius: var(--fold-button-radius, var(--fold-radius-sm));
 }
 
+// The one action of a phone screen: a 56px target the thumb cannot miss.
+:host(.xl) {
+  font-size: var(--fold-text-xl);
+  line-height: var(--fold-leading-tight);
+  padding: var(--fold-space-lg) var(--fold-space-2xl);
+  border-radius: var(--fold-button-radius, var(--fold-radius-md));
+}
+
 // ─── Shape ─────────────────────────────────────────────
 // `pill` overrides both the size's radius and `--fold-button-radius`: asking
 // for a pill is more specific an intent than a theme's default corner.

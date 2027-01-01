@@ -12,8 +12,9 @@ export type FoldButtonEmphasis = "solid" | "soft" | "outline";
 /** Semantic intent of a `foldButton` — *what it means* (the colour role). */
 export type FoldButtonIntent = "primary" | "neutral" | "warning" | "danger";
 
-/** Size preset — controls font-size, padding, and radius. */
-export type FoldButtonSize = "sm" | "md" | "lg";
+/** Size preset — controls font-size, padding, and radius. `xl` is the one
+ *  action of a phone screen: 20px text on a 56px target. */
+export type FoldButtonSize = "sm" | "md" | "lg" | "xl";
 
 /** Corner shape — `rounded` (the size's radius) or `pill` (fully rounded). */
 export type FoldButtonShape = "rounded" | "pill";

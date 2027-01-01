@@ -23,6 +23,7 @@ const ICON_SIZE: Record<FoldButtonSize, FoldIconSize> = {
   sm: 14,
   md: 16,
   lg: 18,
+  xl: 20,
 };
 
 /**

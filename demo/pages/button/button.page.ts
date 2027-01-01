@@ -51,7 +51,7 @@ export default class ButtonPage {
     "warning",
     "danger",
   ];
-  protected readonly buttonSizes: FoldButtonSize[] = ["sm", "md", "lg"];
+  protected readonly buttonSizes: FoldButtonSize[] = ["sm", "md", "lg", "xl"];
 
   protected readonly buttonClicks = signal(0);
   protected readonly busy = signal(false);

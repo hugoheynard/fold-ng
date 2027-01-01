@@ -105,8 +105,9 @@ export class FoldInlineConfirmComponent {
   readonly placeholder = input<string>();
   /** Pending state — disables the buttons and shows the `busy` label. */
   readonly loading = input(false, { transform: booleanAttribute });
-  /** Control density. @default "sm" */
-  readonly size = input<FoldButtonSize>("sm");
+  /** Control density. No `xl`: this is an in-flow pair of controls, and its
+   *  cancel glyph (`fold-button-icon`) stops at `lg`. @default "sm" */
+  readonly size = input<Exclude<FoldButtonSize, "xl">>("sm");
   /** Optional leading icon on the confirm button (e.g. `"bin"` on "Delete"). */
   readonly confirmIcon = input<FoldIconName>();
   /**
