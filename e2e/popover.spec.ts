@@ -51,6 +51,8 @@ test("type-ahead (multi-letter) jumps to the matching item", async ({
 }) => {
   const dd = firstDropdown(page);
   await dd.trigger.click();
+  // A key typed before the menu takes focus goes to the trigger, and is lost.
+  await expect(dd.item("Rename")).toBeFocused();
   // "d" alone would hit Duplicate first; the buffered "de" disambiguates.
   await page.keyboard.press("d");
   await expect(dd.item("Duplicate")).toBeFocused();
