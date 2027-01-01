@@ -1184,3 +1184,144 @@
     transparent
   );
 }
+
+/* ── Extra theme: POSTER ──────────────────────────────────────
+   A silkscreened poster: an ice ground, paper-white cards and one black
+   ink that carries the text, the solid buttons and the field outlines.
+   Made for a public page whose CONTENT brings the colour (a cover, a
+   ticket), so the chrome brings none. No depth by shadow (scales.css):
+   the fills are flat and the contrast is the hierarchy. */
+[data-theme="poster"] {
+  /* Surfaces */
+  --fold-color-bg-page: var(--fold-ref-ice-200);
+  --fold-color-bg-header: var(--fold-ref-ice-200);
+  --fold-color-bg-rail-primary: var(--fold-ref-ice-200);
+  --fold-color-bg-rail-secondary: var(--fold-ref-ice-50);
+  --fold-color-bg-rail-tertiary: color-mix(
+    in srgb,
+    var(--fold-ref-black) 2%,
+    transparent
+  );
+
+  /* The mark is the poster's orange; the ACTION is the ink. One solid black
+     button per screen, and every other colour belongs to the content. */
+  --fold-color-brand: var(--fold-ref-sunset-500);
+  --fold-color-on-brand: var(--fold-ref-night-950);
+  --fold-color-primary: var(--fold-ref-night-950);
+  --fold-color-primary-strong: var(--fold-ref-night-800);
+  --fold-color-on-primary: var(--fold-ref-white);
+  --fold-color-primary-text: var(--fold-ref-cobalt-600);
+  --fold-color-primary-surface: color-mix(
+    in srgb,
+    var(--fold-ref-night-950) 8%,
+    transparent
+  );
+  --fold-color-primary-border: color-mix(
+    in srgb,
+    var(--fold-ref-night-950) 40%,
+    transparent
+  );
+
+  /* Info (cobalt) */
+  --fold-color-info: var(--fold-ref-cobalt-600);
+  --fold-color-on-info: var(--fold-ref-white);
+  --fold-color-info-text: var(--fold-ref-cobalt-600);
+  --fold-color-info-surface: color-mix(
+    in srgb,
+    var(--fold-ref-cobalt-600) 8%,
+    transparent
+  );
+  --fold-color-info-border: color-mix(
+    in srgb,
+    var(--fold-ref-cobalt-600) 26%,
+    transparent
+  );
+
+  /* Warning — the TINT is print yellow; the solid is amber, because a yellow
+     ring on the ice ground measures 1.2:1 and nobody sees it. */
+  --fold-color-warning: var(--fold-ref-amber-600);
+  --fold-color-on-warning: var(--fold-ref-night-950);
+  --fold-color-warning-text: var(--fold-ref-amber-800);
+  --fold-color-warning-surface: color-mix(
+    in srgb,
+    var(--fold-ref-sun-400) 28%,
+    transparent
+  );
+  --fold-color-warning-border: color-mix(
+    in srgb,
+    var(--fold-ref-amber-700) 40%,
+    transparent
+  );
+
+  /* Alert (red) */
+  --fold-color-alert: var(--fold-ref-red-600);
+  --fold-color-on-alert: var(--fold-ref-white);
+  --fold-color-alert-text: var(--fold-ref-red-700);
+  --fold-color-alert-surface: color-mix(
+    in srgb,
+    var(--fold-ref-red-600) 8%,
+    transparent
+  );
+  --fold-color-alert-border: color-mix(
+    in srgb,
+    var(--fold-ref-red-600) 22%,
+    transparent
+  );
+
+  /* Success (green) */
+  --fold-color-success: var(--fold-ref-green-500);
+  --fold-color-on-success: var(--fold-ref-graphite-950);
+  --fold-color-success-text: var(--fold-ref-green-700);
+  --fold-color-success-surface: color-mix(
+    in srgb,
+    var(--fold-ref-green-500) 10%,
+    transparent
+  );
+  --fold-color-success-border: color-mix(
+    in srgb,
+    var(--fold-ref-green-500) 25%,
+    transparent
+  );
+
+  /* Text */
+  --fold-color-text: var(--fold-ref-night-950);
+  --fold-color-text-secondary: var(--fold-ref-night-700);
+  --fold-color-text-muted: var(--fold-ref-night-600);
+  --fold-color-text-faded: var(--fold-ref-night-500);
+
+  /* Cards — paper white on the ice ground; the fill does the depth work */
+  --fold-color-surface-card: var(--fold-ref-white);
+  --fold-color-surface-sunken: var(--fold-ref-ice-50);
+
+  /* Neutral surfaces + borders — ice, solid; a field is outlined in ink */
+  --fold-color-surface-subtle: color-mix(
+    in srgb,
+    var(--fold-ref-ice-300) 80%,
+    transparent
+  );
+  --fold-color-surface-raised: var(--fold-ref-ice-200);
+  --fold-color-surface-hover: var(--fold-ref-ice-200);
+  --fold-color-surface-band: var(--fold-ref-ice-200);
+  --fold-color-border: var(--fold-ref-ice-300);
+  --fold-color-border-subtle: var(--fold-ref-ice-200);
+  --fold-color-border-field: var(--fold-ref-night-950);
+
+  /* Glass — translucent frosted overlay (panels, floating menus) */
+  --fold-color-glass: color-mix(
+    in srgb,
+    var(--fold-ref-white) 65%,
+    transparent
+  );
+  --fold-color-glass-border: color-mix(
+    in srgb,
+    var(--fold-ref-black) 12%,
+    transparent
+  );
+
+  /* Scrim — a darkening veil behind the mobile nav drawer. */
+  --fold-color-scrim: color-mix(
+    in srgb,
+    var(--fold-ref-night-950) 55%,
+    transparent
+  );
+}

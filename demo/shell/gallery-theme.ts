@@ -1,5 +1,6 @@
 /** The themes the token layer ships — see `src/tokens/semantic.css`. */
-export type GalleryTheme = "umbra" | "lumen" | "navi" | "bubbly" | "titan";
+export type GalleryTheme =
+  "umbra" | "lumen" | "navi" | "bubbly" | "titan" | "poster";
 
 /** A shell region the gallery can raise into a floating card (via `foldElevated`).
  *  The header cell pads when its content is elevated, so a fixed-height row still
@@ -13,6 +14,7 @@ export const GALLERY_THEMES: readonly GalleryTheme[] = [
   "navi",
   "bubbly",
   "titan",
+  "poster",
 ];
 
 /**
@@ -75,6 +77,13 @@ export const GALLERY_THEME_CONFIG: Record<GalleryTheme, GalleryThemeConfig> = {
     // stays flat at the page tint (a frameless top). The elevation shadow does
     // the "raised metal piece" work on the light ground.
     elevated: ["railPrimary", "railSecondary"],
+    mobileNav: "drawer",
+    usesLauncher: false,
+    tileVariant: "surface",
+  },
+  poster: {
+    dataTheme: "poster",
+    elevated: [],
     mobileNav: "drawer",
     usesLauncher: false,
     tileVariant: "surface",

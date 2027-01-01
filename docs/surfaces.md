@@ -86,7 +86,7 @@ value it is replacing. No cycle.
 ```
 
 Every value is a `color-mix` of the captured pair → **derived, not authored**:
-one definition holds on all five themes, no per-theme block required.
+one definition holds on all six themes, no per-theme block required.
 
 ### What each nested thing becomes
 

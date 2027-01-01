@@ -53,7 +53,9 @@ hairlines are out of scope). Wired into pre-push + CI. The burn-down is drained
 1.6 **Typography has four scales, and a gate.** `--fold-text-*` (`2xs 10 · xs 11
 · sm 12 · md 13 · base 14 · lg 16 · xl 20 · 2xl 24` — `base` names the reference
 step, so it sits above `md`), `--fold-weight-*`, `--fold-leading-*`,
-`--fold-tracking-*`, plus `--fold-font-sans|mono` — and one **role** face,
+`--fold-tracking-*`, plus `--fold-font-sans|mono`, the fluid poster sizes
+`--fold-text-display-{sm,md,lg}` with their role face `--fold-font-display`
+(`inherit` by default) — and one more **role** face,
 `--fold-font-label`, worn by the micro-label register (a `page-section` in
 `eyebrow` skin, a data-table column head, an `element-title` eyebrow). It
 defaults to `inherit`, so a component still adopts its host's face until the

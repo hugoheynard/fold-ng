@@ -101,6 +101,7 @@ const THEMES = [
   { name: "bubbly", selector: '[data-theme="bubbly"]' },
   { name: "navi", selector: '[data-theme="navi"]' },
   { name: "titan", selector: '[data-theme="titan"]' },
+  { name: "poster", selector: '[data-theme="poster"]' },
 ] as const;
 
 // Decision-carrying rings must clear the full WCAG 1.4.11 non-text bar (3:1).

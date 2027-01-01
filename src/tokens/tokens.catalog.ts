@@ -168,14 +168,14 @@ export type FoldRadiusToken = (typeof FOLD_RADIUS_TOKENS)[number];
 
 /**
  * Font-family scale (`--fold-font-*`). Two faces — the base and the tabular/code
- * one — plus one **role**: `label`, the micro-label register (a section title in
- * `eyebrow` skin, a data-table column head, an `element-title` eyebrow). No
- * `display` face: nothing renders one.
+ * one — plus two **roles**: `label`, the micro-label register (a section title in
+ * `eyebrow` skin, a data-table column head, an `element-title` eyebrow), and
+ * `display`, the poster-sized register (a `fold-ticket` heading and price).
  *
- * `label` is a role, not a face: it defaults to `inherit`, so it changes nothing
- * until a host names a face for it.
+ * A role is not a face: both default to `inherit`, so they change nothing until
+ * a host names a face for them.
  */
-export const FOLD_FONT_TOKENS = ["sans", "mono", "label"] as const;
+export const FOLD_FONT_TOKENS = ["sans", "mono", "label", "display"] as const;
 
 export type FoldFontToken = (typeof FOLD_FONT_TOKENS)[number];
 
@@ -184,6 +184,7 @@ export type FoldFontToken = (typeof FOLD_FONT_TOKENS)[number];
  * (13px): it names the reference step, not a rung on the t-shirt ladder.
  * `touch-min` is a role, not a rung: the 16px floor every keyboard-taking
  * field renders at on a touch screen, below which mobile browsers zoom.
+ * `display-*` are the fluid poster sizes, above the ladder.
  */
 export const FOLD_TEXT_TOKENS = [
   "2xs",
@@ -194,6 +195,9 @@ export const FOLD_TEXT_TOKENS = [
   "lg",
   "xl",
   "2xl",
+  "display-sm",
+  "display-md",
+  "display-lg",
   "touch-min",
 ] as const;
 

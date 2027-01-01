@@ -84,6 +84,14 @@ export default class ThemesPage {
         "steel (ground + surfaces + text) · titanium (copper-orange brand)",
       note: "Uniform-polarity, so no chrome override — one steel ground at a few tints. The elevation is the shared shadow: on the light ground the floating rails and cards genuinely lift, no per-theme shadow needed. The brand is warm on purpose — heat-anodized titanium goes copper, not blue.",
     },
+    {
+      attr: "poster",
+      name: "poster",
+      summary:
+        "A silkscreened poster, for a public page whose content brings the colour. Ice ground, paper-white cards, one black ink for the text, the solid buttons and the field outlines. Generous corners, flat fills.",
+      palette: "ice (ground) · night (ink) · cobalt (links) · sunset (mark)",
+      note: "The action is the ink, not the brand: one solid black button per screen, and the orange stays a mark. Small and medium elevations cast nothing; only menus and dialogs keep a shadow, because white over white would lose its edge.",
+    },
   ];
 
   /** The roles each theme block declares — the swatch grid below every theme. */

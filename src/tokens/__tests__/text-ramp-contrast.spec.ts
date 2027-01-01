@@ -48,6 +48,7 @@ const REGIONS: readonly Region[] = [
   theme("bubbly"),
   theme("navi"),
   theme("titan"),
+  theme("poster"),
   {
     name: "navi chrome",
     blocks: [

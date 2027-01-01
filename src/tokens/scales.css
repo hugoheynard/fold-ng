@@ -59,6 +59,11 @@
      internals and would drift the day a fourth joins the register. */
   --fold-font-label: inherit;
 
+  /* The DISPLAY face — the role worn by poster-sized text (a `fold-ticket`
+     heading and price). Same contract as `label`: it defaults to `inherit`, so
+     nothing changes until a host names a face on its own `:root`. */
+  --fold-font-display: inherit;
+
   /* Type scale — absolute px (the app root is 14px, so rem would render ~12%
      small; px is root-independent).
 
@@ -67,7 +72,12 @@
      rather than a rung. Reading order is 2xs → xs → sm → md → base → lg → xl
      → 2xl. Every step below is consumed by real code today; the scale stops
      at 24px because nothing in the library or the gallery is bigger, and a
-     step nothing renders is a step that drifts. */
+     step nothing renders is a step that drifts.
+
+     `display-*` are the poster sizes, above that ladder. They are FLUID: a
+     72px heading is right on a wide page and wraps mid-word on a phone, so each
+     sweeps from a size that fits 320px to its full one. `sm` is a price, `md` a
+     card's heading, `lg` the one heading of a landing band. */
   --fold-text-2xs: 10px;
   --fold-text-xs: 11px;
   --fold-text-sm: 12px;
@@ -76,6 +86,9 @@
   --fold-text-lg: 16px;
   --fold-text-xl: 20px;
   --fold-text-2xl: 24px;
+  --fold-text-display-sm: clamp(32px, 11vw, 44px);
+  --fold-text-display-md: clamp(44px, 18vw, 72px);
+  --fold-text-display-lg: clamp(56px, 15vw, 176px);
 
   /* Touch floor — not a rung, a role: the smallest text a keyboard-taking
      field may render under a coarse pointer (`@media (pointer: coarse)`).
@@ -224,4 +237,20 @@
   --fold-radius-sm: 10px;
   --fold-radius-md: 14px;
   --fold-radius-lg: 20px;
+}
+
+/* ── Theme shape override: POSTER ─────────────────────────────
+   Generous corners on flat fills. `sm` and `md` cast nothing: a printed card
+   does not float. `lg` keeps a soft one — it belongs to menus and dialogs,
+   which overlap white on white and would lose their edge without it. */
+[data-theme="poster"] {
+  --fold-shadow-sm: 0 0 0 transparent;
+  --fold-shadow-md: 0 0 0 transparent;
+  --fold-shadow-lg: 0 16px 40px -16px
+    color-mix(in srgb, var(--fold-ref-night-950) 40%, transparent);
+
+  --fold-radius-xs: 8px;
+  --fold-radius-sm: 14px;
+  --fold-radius-md: 16px;
+  --fold-radius-lg: 22px;
 }

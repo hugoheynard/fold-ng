@@ -39,12 +39,14 @@
   --fold-ref-amber-500: #d4a017; /* base (dark theme)           */
   --fold-ref-amber-550: #d4940e; /* light tint (light theme)    */
   --fold-ref-amber-700: #8f6508; /* warning-text on paper (4.8:1)     */
+  --fold-ref-amber-800: #6b4a00; /* warning-text on a yellow tint        */
   --fold-ref-amber-600: #b8860b; /* base (light theme)          */
 
   /* ── Red — the alert family ───────────────────────────────── */
   --fold-ref-red-400: #e06450; /* light tint (dark theme)       */
   --fold-ref-red-450: #d4493a; /* light tint (light theme)      */
   --fold-ref-red-500: #c44230; /* base (dark theme)             */
+  --fold-ref-red-700: #98301f; /* alert-text on its own tint, on ice */
   --fold-ref-red-600: #b33a2a; /* base (light theme)            */
 
   /* ── Purple — the info family ─────────────────────────────── */
@@ -151,6 +153,20 @@
   --fold-ref-titanium-700: #863810; /* brand text (burnt copper)    */
   --fold-ref-titanium-600: #a5451a; /* hover / strong               */
   --fold-ref-titanium-500: #c2521b; /* brand base (copper-orange · AA w/ white) */
+
+  /* ── Ice / night / print — the POSTER theme: a pale ground, one black ink
+     and the flat colours of a silkscreened poster ────────────── */
+  --fold-ref-ice-50: #f3f7fb; /* sunken surface               */
+  --fold-ref-ice-200: #dde8f4; /* page background              */
+  --fold-ref-ice-300: #c9d8e9; /* band, hairline               */
+  --fold-ref-night-950: #12141c; /* ink — text, solid fills      */
+  --fold-ref-night-800: #2c303d; /* hover on an ink fill         */
+  --fold-ref-night-700: #454a5a; /* secondary text               */
+  --fold-ref-night-600: #555a6b; /* muted text                   */
+  --fold-ref-night-500: #6b7182; /* faded text                   */
+  --fold-ref-cobalt-600: #1b3fd6; /* link, info                   */
+  --fold-ref-sunset-500: #ff5a2b; /* the mark                     */
+  --fold-ref-sun-400: #ffd02e; /* warning tint                 */
 
   /* ── Pure black — pairs with white for neutral alpha overlays */
   --fold-ref-black: #000000;

@@ -31,6 +31,7 @@ const THEMES = [
   { name: "bubbly", selector: '[data-theme="bubbly"]' },
   { name: "navi", selector: '[data-theme="navi"]' },
   { name: "titan", selector: '[data-theme="titan"]' },
+  { name: "poster", selector: '[data-theme="poster"]' },
 ] as const;
 
 const refs = primitiveHexes();

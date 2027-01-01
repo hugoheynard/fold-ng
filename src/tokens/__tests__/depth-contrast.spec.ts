@@ -50,6 +50,7 @@ const REGIONS: readonly Region[] = [
   { name: "lumen", block: cssBlock(semantic, '[data-theme="lumen"]') },
   { name: "bubbly", block: cssBlock(semantic, '[data-theme="bubbly"]') },
   { name: "titan", block: cssBlock(semantic, '[data-theme="titan"]') },
+  { name: "poster", block: cssBlock(semantic, '[data-theme="poster"]') },
   { name: "navi", block: naviPage },
   {
     name: "navi/chrome",
