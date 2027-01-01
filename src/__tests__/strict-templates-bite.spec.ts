@@ -14,7 +14,9 @@ import { describe, expect, it } from "vitest";
  * module transform — the gate has to run in a plain node/tsx process.
  */
 describe("strictTemplates gate (fixture-bite)", () => {
-  it("exits non-zero on a dead binding", () => {
+  // It spawns a real strict compile: about 3s alone, past the 5s default as soon
+  // as the rest of the suite runs beside it.
+  it("exits non-zero on a dead binding", { timeout: 30_000 }, () => {
     const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
     const tsx = resolve(repo, "node_modules/.bin/tsx");
     const fixture = resolve(
