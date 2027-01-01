@@ -109,7 +109,8 @@ test("bands are hidden from the a11y tree, and the day carries the count", async
   await page.goto("/#/calendar-month");
   const grid = page.locator("fold-calendar-month").first();
   const bands = grid.locator(".foldcal-band");
-  expect(await bands.count()).toBeGreaterThan(0);
+  // `goto` resolves before the lazy page renders, and `count()` does not wait.
+  await expect(bands.first()).toBeAttached();
 
   const hidden = await bands.evaluateAll((nodes) =>
     nodes.every((node) => node.getAttribute("aria-hidden") === "true"),
