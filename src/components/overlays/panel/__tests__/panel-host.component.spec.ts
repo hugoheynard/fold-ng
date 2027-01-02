@@ -120,6 +120,8 @@ describe("FoldPanelHostComponent", () => {
     const aside = root.querySelector(".panel");
 
     expect(aside?.getAttribute("role")).toBe("dialog");
+    // Regression: `role="dialog"` sat on an <aside>, which ARIA in HTML forbids.
+    expect(aside?.tagName).toBe("DIV");
     expect(aside?.getAttribute("aria-modal")).toBe("true");
     expect(aside?.getAttribute("aria-label")).toBe("Dialog");
   });

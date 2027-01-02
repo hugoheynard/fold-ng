@@ -6,7 +6,14 @@ All notable changes to **fold-ng** are documented here. The format follows
 
 ## [Unreleased]
 
-_Nothing yet._
+### Fixed
+
+- **`fold-callout` d'avertissement, thème `navi`.** Le texte ambre tombait à
+  4,4:1 sur son propre fond teinté. `--fold-ref-amber-700` fonce légèrement
+  (`#8f6508` → `#855d07`) : 5,0:1 sur la page.
+- **`fold-panel-host`.** Le panneau était un `<aside role="dialog">`, que la
+  norme ARIA in HTML n'admet pas ; c'est un `<div>`. La classe `.panel` et les
+  attributs ne bougent pas ; un sélecteur `aside.panel` ne trouve plus rien.
 
 ## [0.43.0] - 2027-01-01
 

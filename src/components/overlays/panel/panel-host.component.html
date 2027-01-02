@@ -5,7 +5,7 @@
     [class.panel-dock--passthrough]="!isModal(panel)"
     (click)="onBackdrop($event, panel)"
   >
-    <aside
+    <div
       class="panel"
       [attr.data-side]="panelSide(panel)"
       [attr.data-surface]="panelSurface(panel)"
@@ -41,6 +41,6 @@
       } @else {
         <ng-container [foldPanelComponentOutlet]="panel" />
       }
-    </aside>
+    </div>
   </div>
 }

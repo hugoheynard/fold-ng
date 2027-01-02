@@ -28,7 +28,7 @@ import type {
  *
  * Rendered **once** in the content region (typically inside the app shell). It
  * reads the {@link FoldPanelHostService} panels and wraps each in a **glass**
- * slide-in `<aside>` (no dark scrim — the surface itself is frosted),
+ * slide-in `role="dialog"` (no dark scrim — the surface itself is frosted),
  * `z-index: 50` stacking, focus-trap and body scroll-lock.
  *
  * Two content shapes:
